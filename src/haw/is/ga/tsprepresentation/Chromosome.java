@@ -1,4 +1,4 @@
-package haw.is.ga;
+package haw.is.ga.tsprepresentation;
 
 import java.util.ArrayList;
 import java.util.List;

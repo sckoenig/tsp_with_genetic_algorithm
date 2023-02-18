@@ -1,6 +1,6 @@
-package haw.is.tsp;
+package haw.is.tspdata;
 
-import haw.is.ga.Gene;
+import haw.is.ga.tsprepresentation.Gene;
 
 import java.util.ArrayList;
 import java.util.Arrays;

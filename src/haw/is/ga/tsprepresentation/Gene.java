@@ -1,7 +1,7 @@
-package haw.is.ga;
+package haw.is.ga.tsprepresentation;
 
 /**
- * Stores the information for a City in a TSP problem.
+ * Represents a gene in the genotype of a {@link Chromosome}.
  */
 public record Gene(int name, double x, double y) {
 
