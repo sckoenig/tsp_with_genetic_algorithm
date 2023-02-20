@@ -1,6 +1,7 @@
 package haw.is.ga.tsprepresentation;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Represents a group of chromosomes.
@@ -9,13 +10,14 @@ public class Population {
 
     private final int populationSize;
     private List<Chromosome> chromosomes;
-    private double totalFitness;
-    private Random random;
+    private double averageCost;
+    private final Random random;
 
     public Population(List<Chromosome> chromosomes){
         this.chromosomes = chromosomes;
         this.populationSize = chromosomes.size();
         this.random = new Random();
+        calculateAverageCost();
     }
 
     /**
@@ -28,12 +30,18 @@ public class Population {
         return chromosomes.subList(0, n);
     }
 
-    public double getAverageFitness(){
-        return 0.0;
+    public double getAverageCost(){
+        return averageCost;
     }
 
     public void setNewGeneration(List<Chromosome> nextGeneration){
         this.chromosomes = nextGeneration;
+        calculateAverageCost();
+    }
+
+    private void calculateAverageCost(){
+        long totalCost = chromosomes.stream().mapToLong(Chromosome::getCost).sum();
+        this.averageCost = totalCost / (double) populationSize;
     }
 
     public Chromosome getRandomChromosome() {

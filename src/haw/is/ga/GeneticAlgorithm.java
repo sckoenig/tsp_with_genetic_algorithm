@@ -33,7 +33,6 @@ public class GeneticAlgorithm {
     private final int elitistCount;
     private List<Chromosome> elites;
 
-
     /* genetic operators */
     private final Selection selection;
     private final CrossOver crossOver;
@@ -75,13 +74,6 @@ public class GeneticAlgorithm {
     }
 
     public void runWithLogging(){
-
-        String path = String.format("results\\generations\\%s.%s.%s.%s.%s.%s.%s.txt", data.name(), builder.getType(), selection.getType(), crossOver.getType(), mutation.getType(), populationSize, iterations);
-        try (BufferedWriter file = new BufferedWriter(new FileWriter(path, false))) {
-            file.append("");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
         this.population = builder.build(data, populationSize);
         logChromosome(population.getNBest(1).get(0), "START");
@@ -137,7 +129,7 @@ public class GeneticAlgorithm {
     }
 
     private void logGeneration() {
-        double averageFitness = population.getAverageFitness();
+        double averageFitness = population.getAverageCost();
         double bestFitness = elites.get(0).getCost();
         String path = String.format("results\\generations\\%s.%s.%s.%s.%s.%s.%s.txt", data.name(), builder.getType(), selection.getType(), crossOver.getType(), mutation.getType(), populationSize, iterations);
         String log = String.format("%s %s %s %n", currentIteration, averageFitness, bestFitness);

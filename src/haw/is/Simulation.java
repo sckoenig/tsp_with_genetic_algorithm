@@ -1,16 +1,10 @@
 package haw.is;
 
 import haw.is.ga.GeneticAlgorithm;
-import haw.is.ga.crossover.CrossOver;
-import haw.is.ga.crossover.TwoPointOrderCrossOver;
-import haw.is.ga.mutation.Mutation;
-import haw.is.ga.mutation.SwapMutation;
-import haw.is.ga.selection.Selection;
-import haw.is.ga.selection.TournamentSelection;
-import haw.is.ga.startpopulation.PreselectedPopulationBuilder;
-import haw.is.ga.startpopulation.RandomPopulationBuilder;
-import haw.is.ga.tsprepresentation.Population;
-import haw.is.ga.startpopulation.PopulationBuilder;
+import haw.is.ga.crossover.*;
+import haw.is.ga.mutation.*;
+import haw.is.ga.selection.*;
+import haw.is.ga.startpopulation.*;
 import haw.is.tspdata.TSPData;
 import haw.is.tspdata.TSPDataParser;
 
@@ -34,13 +28,10 @@ public class Simulation {
         CrossOver crossover = new TwoPointOrderCrossOver();
         Mutation mutation = new SwapMutation();
 
-        GeneticAlgorithm ga = new GeneticAlgorithm(data, populationBuilder, selection, crossover, mutation, 0.8, 0.02, 200, 200, 5);
+        GeneticAlgorithm ga = new GeneticAlgorithm(data, populationBuilder, selection, crossover, mutation, 0.9, 0.15, 200, 200, 20);
         ga.runWithLogging();
 
     }
-
-
-
 
 }
 

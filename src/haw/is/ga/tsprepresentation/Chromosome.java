@@ -48,18 +48,17 @@ public class Chromosome {
     }
 
     /**
-     * Adds a new city node to the haw.is.tsp.Path and calculates the cost of the path with the new city node.
-     * @param node which we want to add
+     * Adds a new gene to this chromosome. Does NOT calculate cost of path or fitness.
+     * @param gene which we want to add
      */
-    public void addNode(Gene node){
-        genes.add(node);
-        calculatePathCost();
+    public void addGene(Gene gene){
+        genes.add(gene);
     }
 
     /**
      * Calculates the cost of this haw.is.tsp.Path.
      */
-    private void calculatePathCost(){
+    public void calculatePathCost(){
         cost = 0;
         for (int i = 1; i < genes.size(); i++) {
             cost += genes.get(i-1).eucDistance(genes.get(i));

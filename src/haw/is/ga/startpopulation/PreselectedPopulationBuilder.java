@@ -5,6 +5,7 @@ import haw.is.ga.tsprepresentation.Population;
 import haw.is.tspdata.TSPData;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class PreselectedPopulationBuilder implements PopulationBuilder {
@@ -38,7 +39,7 @@ public class PreselectedPopulationBuilder implements PopulationBuilder {
         for (int i = 0; i < populationSize*m; i++) {
             populationChromosomes.add(new Chromosome(data.getRandomTour()));
         }
-        populationChromosomes.sort((o1, o2) -> (int) (o1.getFitness() - o2.getFitness()));
+        populationChromosomes.sort(Comparator.comparingDouble(Chromosome::getCost));
 
         return new Population(populationChromosomes.subList(0, populationSize));
     }

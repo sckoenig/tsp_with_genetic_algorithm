@@ -1,5 +1,7 @@
 package haw.is.ga.tsprepresentation;
 
+import java.util.Objects;
+
 /**
  * Represents a gene in the genotype of a {@link Chromosome}.
  */
@@ -14,6 +16,19 @@ public record Gene(int name, double x, double y) {
     public long eucDistance(Gene node) {
         //solution paths in TSPLIB have integer lengths
         return Math.round(Math.sqrt((Math.pow((this.x - node.x), 2) + Math.pow((this.y - node.y), 2))));
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Gene gene = (Gene) o;
+        return name == gene.name && Double.compare(gene.x, x) == 0 && Double.compare(gene.y, y) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, x, y);
     }
 
     @Override

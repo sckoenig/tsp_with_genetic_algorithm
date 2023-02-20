@@ -4,6 +4,8 @@ import haw.is.ga.tsprepresentation.Chromosome;
 import haw.is.ga.tsprepresentation.Gene;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Reads and writes Files in the TSPLIB format, which consists of a specification part and a data part.
@@ -34,8 +36,7 @@ public class TSPDataParser {
             if (line.contains("NODE")) break; // data section begins
             line = reader.readLine();
         }
-        Gene[] cities = new Gene[dimension];
-        int index = 0;
+        List<Gene> citiesList = new ArrayList<>();
 
         /* Read Data */
         line = reader.readLine();
@@ -44,12 +45,11 @@ public class TSPDataParser {
 
             String[] splitted = line.split(" "); // data format: "label float float"
             Gene node = new Gene(Integer.parseInt(splitted[0]), Double.parseDouble(splitted[1]), Double.parseDouble(splitted[2]));
-            cities[index] = node;
-            index++;
+            citiesList.add(node);
             line = reader.readLine();
         }
 
-        return new TSPData(name, dimension, cities);
+        return new TSPData(name, dimension, citiesList);
     }
 
     /**
@@ -116,7 +116,7 @@ public class TSPDataParser {
         Chromosome path = new Chromosome();
         while (!line.equals("-1")) {
             int id = Integer.parseInt(line);
-            path.addNode(dataSet.getNodeById(id));
+            path.addGene(dataSet.getNodeById(id));
             line = reader.readLine();
         }
 
