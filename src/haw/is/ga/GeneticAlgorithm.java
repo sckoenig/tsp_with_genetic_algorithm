@@ -73,7 +73,7 @@ public class GeneticAlgorithm {
         return elites.get(0);
     }
 
-    public void runWithLogging(){
+    public Chromosome runWithLogging(){
 
         this.population = builder.build(data, populationSize);
         logChromosome(population.getNBest(1).get(0), "START");
@@ -86,6 +86,7 @@ public class GeneticAlgorithm {
             population.setNewGeneration(breedNextGeneration());
         }
         logChromosome(population.getNBest(1).get(0), "END");
+        return population.getNBest(1).get(0);
     }
 
     /**

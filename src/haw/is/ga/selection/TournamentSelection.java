@@ -8,8 +8,14 @@ public class TournamentSelection implements Selection {
     @Override
     public Chromosome selectParent(Population population) {
 
+        boolean success = false;
         Chromosome first = population.getRandomChromosome();
-        Chromosome second = population.getRandomChromosome();
+        Chromosome second = null;
+
+        while (!success){
+            second = population.getRandomChromosome();
+            if (second != first) success = true;
+        }
 
         return first.getFitness() < second.getFitness() ? second : first;
     }
