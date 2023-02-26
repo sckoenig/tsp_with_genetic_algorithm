@@ -2,11 +2,14 @@ package haw.is.ga.startpopulation;
 
 import haw.is.ga.tsprepresentation.Chromosome;
 import haw.is.ga.tsprepresentation.Population;
-import haw.is.tspdata.TSPData;
+import haw.is.data.TSPData;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Creates a population of random chromosomes.
+ */
 public class RandomPopulationBuilder implements PopulationBuilder{
 
 

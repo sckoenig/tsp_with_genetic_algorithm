@@ -3,13 +3,15 @@ package haw.is.ga.startpopulation;
 import haw.is.ga.tsprepresentation.Chromosome;
 import haw.is.ga.tsprepresentation.Gene;
 import haw.is.ga.tsprepresentation.Population;
-import haw.is.tspdata.TSPData;
+import haw.is.data.TSPData;
 
 import java.util.*;
 
+/**
+ * Creates a Population of chromosomes built by nearest neighbor heuristic.
+ */
 public class NearestNeighborPopulationBuilder implements PopulationBuilder {
 
-    private LinkedList<Gene> genes;
     private final Random random;
 
     public NearestNeighborPopulationBuilder() {
@@ -18,7 +20,7 @@ public class NearestNeighborPopulationBuilder implements PopulationBuilder {
 
     @Override
     public Population build(TSPData data, int populationSize) {
-        this.genes = new LinkedList<>(data.getGenes());
+        LinkedList<Gene> genes = new LinkedList<>(data.getGenes());
         List<Chromosome> chromosomes = new ArrayList<>();
 
         for (int i = 0; i < populationSize; i++) {

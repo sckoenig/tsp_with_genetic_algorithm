@@ -1,4 +1,4 @@
-package haw.is.tspdata;
+package haw.is.data;
 
 import haw.is.ga.tsprepresentation.Gene;
 

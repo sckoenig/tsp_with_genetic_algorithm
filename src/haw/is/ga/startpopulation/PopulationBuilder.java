@@ -1,18 +1,20 @@
 package haw.is.ga.startpopulation;
 
+import haw.is.data.Operator;
 import haw.is.ga.tsprepresentation.Population;
-import haw.is.tspdata.TSPData;
-
-import java.util.ArrayList;
-import java.util.List;
+import haw.is.data.TSPData;
 
 /**
- *  Offers different methods for creating instances of {@link Population}.
+ * Represents a Builder for {@link Population} instances.
  */
-public interface PopulationBuilder {
+public interface PopulationBuilder extends Operator {
 
+   /**
+    * Builds a {@link Population} for the given data set.
+    * @param data TSP data set
+    * @param populationSize size of population
+    * @return population of size populationSize
+    */
    Population build(TSPData data, int populationSize);
-
-   String getType();
 
 }

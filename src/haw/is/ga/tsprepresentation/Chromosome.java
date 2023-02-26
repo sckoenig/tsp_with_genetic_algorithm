@@ -1,16 +1,18 @@
 package haw.is.ga.tsprepresentation;
 
+import haw.is.data.StatLogger;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Implements a Chromosome in a {@link Population}.
  * Represents a solution through a TSP problem by storing the {@link Gene}s in order of travel.
- * The starting node (= ending node) is stored only once, but the cost from last node to starting node is calculated.
+ * The starting node (= ending node) is stored only once, but the cost from last node to starting node is included in its cost.
  */
 public class Chromosome {
 
-    private final List<Gene> genes;
+    private List<Gene> genes;
     private long cost;
 
     public Chromosome(){
@@ -24,10 +26,11 @@ public class Chromosome {
     }
 
     /**
-     * Fitness for genetic algorithm is higher the smaller the cost of path.
+     * Fitness of chromosome is higher the smaller the cost of path.
      * @return fitness value
      */
     public double getFitness() {
+        StatLogger.getLogger().incrEval();
         return 1.0/cost;
     }
 
@@ -56,7 +59,7 @@ public class Chromosome {
     }
 
     /**
-     * Calculates the cost of this haw.is.tsp.Path.
+     * Calculates the cost of this chromosome.
      */
     public void calculatePathCost(){
         cost = 0;
@@ -71,7 +74,8 @@ public class Chromosome {
         return String.valueOf(cost);
     }
 
-
-
+    public void setGenes(List<Gene> genes){
+        this.genes = new ArrayList<>(genes);
+    }
 
 }

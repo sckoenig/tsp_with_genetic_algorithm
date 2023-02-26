@@ -1,7 +1,6 @@
 package haw.is.ga.tsprepresentation;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Represents a group of chromosomes.
@@ -28,6 +27,10 @@ public class Population {
     public List<Chromosome> getNBest(int n){
         chromosomes.sort(Comparator.comparingLong(Chromosome::getCost));
         return chromosomes.subList(0, n);
+    }
+
+    public List<Chromosome> getChromosomes(){
+        return this.chromosomes;
     }
 
     public double getAverageCost(){

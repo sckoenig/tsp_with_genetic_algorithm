@@ -1,17 +1,16 @@
 package haw.is.ga;
 
+import haw.is.data.DataLogger;
+import haw.is.data.Logger;
 import haw.is.ga.crossover.CrossOver;
 import haw.is.ga.mutation.Mutation;
+import haw.is.ga.refinement.LocalSearch;
 import haw.is.ga.startpopulation.PopulationBuilder;
 import haw.is.ga.tsprepresentation.Chromosome;
 import haw.is.ga.tsprepresentation.Population;
 import haw.is.ga.selection.Selection;
-import haw.is.tspdata.TSPData;
-import haw.is.tspdata.TSPDataParser;
+import haw.is.data.TSPData;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -21,7 +20,7 @@ import java.util.Random;
  */
 public class GeneticAlgorithm {
 
-    private final Random random;
+    private Logger logger;
     private final TSPData data;
     private final PopulationBuilder builder;
 
@@ -37,22 +36,24 @@ public class GeneticAlgorithm {
     private final Selection selection;
     private final CrossOver crossOver;
     private final Mutation mutation;
+    private final LocalSearch localSearch;
     private final double crossOverRate;
     private final double mutationRate;
 
-    public GeneticAlgorithm(TSPData data, PopulationBuilder builder, Selection selection, CrossOver crossOver, Mutation mutation, double crossOverRate,
+    public GeneticAlgorithm(Logger logger, TSPData data, PopulationBuilder builder, Selection selection, CrossOver crossOver, Mutation mutation, LocalSearch localSearch, double crossOverRate,
                             double mutationRate, int iterationCount, int populationSize, int elitistCount) {
+        this.logger = logger;
         this.data = data;
         this.builder = builder;
         this.selection = selection;
         this.crossOver = crossOver;
         this.mutation = mutation;
+        this.localSearch = localSearch;
         this.crossOverRate = crossOverRate;
         this.mutationRate = mutationRate;
         this.iterations = iterationCount;
         this.populationSize = populationSize;
         this.elitistCount = elitistCount;
-        this.random = new Random();
         this.elites = new ArrayList<>();
     }
 
@@ -62,31 +63,19 @@ public class GeneticAlgorithm {
      */
     public Chromosome run() {
         this.population = builder.build(data, populationSize);
+        logger.logChromosome(population.getNBest(1).get(0), "START", populationSize);
 
         for (int i = 0; i < iterations; i++) {
             currentIteration = i;
             elites = population.getNBest(elitistCount);
 
+            logger.logGeneration(i, population.getAverageCost(), elites.get(0).getCost(), populationSize);
+
+            localSearch.optimize(population.getChromosomes());
             population.setNewGeneration(breedNextGeneration());
         }
-
+        logger.logChromosome(population.getNBest(1).get(0), "END", populationSize);
         return elites.get(0);
-    }
-
-    public Chromosome runWithLogging(){
-
-        this.population = builder.build(data, populationSize);
-        logChromosome(population.getNBest(1).get(0), "START");
-        for (int i = 0; i < iterations; i++) {
-            currentIteration = i;
-            elites = population.getNBest(elitistCount);
-
-            logGeneration();
-
-            population.setNewGeneration(breedNextGeneration());
-        }
-        logChromosome(population.getNBest(1).get(0), "END");
-        return population.getNBest(1).get(0);
     }
 
     /**
@@ -129,22 +118,8 @@ public class GeneticAlgorithm {
         return child;
     }
 
-    private void logGeneration() {
-        double averageFitness = population.getAverageCost();
-        double bestFitness = elites.get(0).getCost();
-        String path = String.format("results\\generations\\%s.%s.%s.%s.%s.%s.%s.txt", data.name(), builder.getType(), selection.getType(), crossOver.getType(), mutation.getType(), populationSize, iterations);
-        String log = String.format("%s %s %s %n", currentIteration, averageFitness, bestFitness);
-
-        try (BufferedWriter file = new BufferedWriter(new FileWriter(path, true))) {
-            file.append(log);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void logChromosome(Chromosome chromosome, String description){
-        String path = String.format("results\\routes\\%s.%s.%s.%s.%s.%s.%s.%s.txt", data.name(), builder.getType(), selection.getType(), crossOver.getType(), mutation.getType(), populationSize, iterations, description);
-        TSPDataParser.writeTSPPathToFile(data, chromosome, path);
+    public void setLogger(Logger logger){
+        this.logger = logger;
     }
 
 }

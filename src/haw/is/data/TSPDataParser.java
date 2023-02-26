@@ -1,4 +1,4 @@
-package haw.is.tspdata;
+package haw.is.data;
 
 import haw.is.ga.tsprepresentation.Chromosome;
 import haw.is.ga.tsprepresentation.Gene;
@@ -19,7 +19,7 @@ public class TSPDataParser {
      * @return a data set containing the file's TSP data.
      * @throws IOException on I/O problems.
      */
-    public static TSPData readTSPDataFromFile(String fileName) throws IOException {
+    public TSPData readTSPDataFromFile(String fileName) throws IOException {
         InputStream in = getFileFromResources(fileName);
 
         String name = "";
@@ -58,7 +58,7 @@ public class TSPDataParser {
      * @param set  TSP data set loaded from a .haw.is.tsp file.
      * @param route a path of CityNodes.
      */
-    public static void writeTSPPathToFile(TSPData set, Chromosome route, String path) {
+    public void writeTSPPathToFile(TSPData set, Chromosome route, String path) {
         try (BufferedWriter file = new BufferedWriter(new FileWriter(path))) {
             file.write("NAME: " + set.name() + ".tour");
             file.newLine();
@@ -88,7 +88,7 @@ public class TSPDataParser {
      * @param filename file's name
      * @return InputStream of file
      */
-    private static InputStream getFileFromResources(String filename) {
+    private InputStream getFileFromResources(String filename) {
         return TSPDataParser.class.getClassLoader().getResourceAsStream(filename);
     }
 
@@ -100,7 +100,7 @@ public class TSPDataParser {
      * @return a haw.is.tsp.Path of Nodes
      * @throws IOException on I/O errors
      */
-    public static Chromosome getPathFromFile(String fileName, TSPData dataSet) throws IOException {
+    public Chromosome getPathFromFile(String fileName, TSPData dataSet) throws IOException {
         InputStream in = getFileFromResources(fileName);
         BufferedReader reader = new BufferedReader(new InputStreamReader(in));
         String line = reader.readLine();
