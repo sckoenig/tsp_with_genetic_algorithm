@@ -1,1 +1,0 @@
-averageEvals: 940439.9, averageEvalPerIt: 1880.8798000000002, averageResult: 92841.65, averageRun: 53545.15, reachedOptimum: 0

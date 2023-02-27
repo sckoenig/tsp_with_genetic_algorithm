@@ -108,7 +108,7 @@ public class GeneticAlgorithm {
             Chromosome parent2 = selection.selectParent(population);
             child = crossOver.cross(parent1, parent2);
         } else {
-            child = parent1;
+            child = new Chromosome(new ArrayList<>(parent1.getGenes()));
         }
 
         if (doMutation){

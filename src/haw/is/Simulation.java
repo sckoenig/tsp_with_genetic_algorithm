@@ -38,11 +38,11 @@ public class Simulation {
 
         TSPDataParser parser = new TSPDataParser();
         TSPData data = parser.readTSPDataFromFile(SET_29);
-        new Simulation().start(data, parser, SET_29_OPT);
+        //new Simulation().start(data, parser, SET_29_OPT);
         data = parser.readTSPDataFromFile(SET_194);
         new Simulation().start(data, parser, SET_194_OPT);
-        data = parser.readTSPDataFromFile(                                                                                                                                                                                                                                                                                                          SET_734);
-        new Simulation().start(data, parser, SET_734_OPT);
+        //data = parser.readTSPDataFromFile(                                                                                                                                                                                                                                                                                                          SET_734);
+        //new Simulation().start(data, parser, SET_734_OPT);
     }
 
     private void start(TSPData data, TSPDataParser parser, int optimum) {
@@ -51,7 +51,7 @@ public class Simulation {
         run_HC_2Opt(data, parser, optimum);
         run_2OptMut(data, parser, optimum);
         run_NN(data, parser, optimum);
-        run_NN_2OptMut(data, parser, optimum);
+        run_NN_HC_SM(data, parser, optimum);
         run_NN_HC_2Opt(data, parser, optimum);
     }
 
@@ -145,7 +145,7 @@ public class Simulation {
         DataLogger logger = new DataLogger(populationBuilder.getType(), selection.getType(),
                 crossover.getType(), mutation.getType(), localSearch.getType(), data, parser);
 
-        sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN");
+        sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN2");
     }
 
     private void run_NN_HC_2Opt(TSPData data, TSPDataParser parser, int optimum) {
@@ -157,19 +157,19 @@ public class Simulation {
         DataLogger logger = new DataLogger(populationBuilder.getType(), selection.getType(),
                 crossover.getType(), mutation.getType(), localSearch.getType(), data, parser);
 
-        sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN_HC_2Opt");
+        sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN_HC_2Opt2");
     }
 
-    private void run_NN_2OptMut(TSPData data, TSPDataParser parser, int optimum) {
+    private void run_NN_HC_SM(TSPData data, TSPDataParser parser, int optimum) {
         PopulationBuilder populationBuilder = new NearestNeighborPopulationBuilder();
         Selection selection = new TournamentSelection();
         CrossOver crossover = new TwoPointOrderCrossOver();
-        Mutation mutation = new TwoOptMutation();
-        LocalSearch localSearch = new NoLocalSearch();
+        Mutation mutation = new DisplacementMutation();
+        LocalSearch localSearch = new HillClimbing(HC_STEPS, HC_RATE, new SwapMutation());
         DataLogger logger = new DataLogger(populationBuilder.getType(), selection.getType(),
                 crossover.getType(), mutation.getType(), localSearch.getType(), data, parser);
 
-        sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN_2OptMut");
+        sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN_HC_SM");
     }
 
 
