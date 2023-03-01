@@ -35,20 +35,28 @@ public class Simulation {
 
 
     public static void main(String[] args) throws IOException {
-
-        TSPDataParser parser = new TSPDataParser();
-        TSPData data = parser.readTSPDataFromFile(SET_29);
+        //TSPDataParser parser = new TSPDataParser();
+        //TSPData data = parser.readTSPDataFromFile(SET_29);
         //new Simulation().start(data, parser, SET_29_OPT);
-        data = parser.readTSPDataFromFile(SET_194);
-        new Simulation().start(data, parser, SET_194_OPT);
+        //data = parser.readTSPDataFromFile(SET_194);
+        //new Simulation().start(data, parser, SET_194_OPT);
         //data = parser.readTSPDataFromFile(                                                                                                                                                                                                                                                                                                          SET_734);
         //new Simulation().start(data, parser, SET_734_OPT);
     }
 
+    public class HelloWorld {
+
+        public static void main(String [] args) {
+            System.out.println("Hello World!");
+        }
+
+    }
+
     private void start(TSPData data, TSPDataParser parser, int optimum) {
+        run_HC_2Opt(data, parser, optimum);
+        run_NN_2OoptM(data, parser, optimum);
         run_standard(data, parser, optimum);
         run_HC(data, parser, optimum);
-        run_HC_2Opt(data, parser, optimum);
         run_2OptMut(data, parser, optimum);
         run_NN(data, parser, optimum);
         run_NN_HC_SM(data, parser, optimum);
@@ -171,6 +179,19 @@ public class Simulation {
 
         sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN_HC_SM");
     }
+
+    private void run_NN_2OoptM(TSPData data, TSPDataParser parser, int optimum) {
+        PopulationBuilder populationBuilder = new NearestNeighborPopulationBuilder();
+        Selection selection = new TournamentSelection();
+        CrossOver crossover = new TwoPointOrderCrossOver();
+        Mutation mutation = new TwoOptMutation();
+        LocalSearch localSearch = new NoLocalSearch();
+        DataLogger logger = new DataLogger(populationBuilder.getType(), selection.getType(),
+                crossover.getType(), mutation.getType(), localSearch.getType(), data, parser);
+
+        sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN_2OptM");
+    }
+
 
 
 }
