@@ -13,6 +13,9 @@ import haw.is.ga.tsprepresentation.Chromosome;
 
 import java.io.IOException;
 
+/**
+ * Runs Simulations for different tsp instances for comparison.
+ */
 public class Simulation {
 
     public static final String SET_29 = "wi29.tsp";
@@ -35,22 +38,19 @@ public class Simulation {
 
 
     public static void main(String[] args) throws IOException {
-        //TSPDataParser parser = new TSPDataParser();
-        //TSPData data = parser.readTSPDataFromFile(SET_29);
-        //new Simulation().start(data, parser, SET_29_OPT);
-        //data = parser.readTSPDataFromFile(SET_194);
-        //new Simulation().start(data, parser, SET_194_OPT);
-        //data = parser.readTSPDataFromFile(                                                                                                                                                                                                                                                                                                          SET_734);
-        //new Simulation().start(data, parser, SET_734_OPT);
+        TSPDataParser parser = new TSPDataParser();
+
+        TSPData data = parser.readTSPDataFromFile(SET_29);
+        new Simulation().start(data, parser, SET_29_OPT);
+
+        data = parser.readTSPDataFromFile(SET_194);
+        new Simulation().start(data, parser, SET_194_OPT);
+
+        data = parser.readTSPDataFromFile(                                                                                                                                                                                                                                                                                                          SET_734);
+        new Simulation().start(data, parser, SET_734_OPT);
     }
 
-    public class HelloWorld {
 
-        public static void main(String [] args) {
-            System.out.println("Hello World!");
-        }
-
-    }
 
     private void start(TSPData data, TSPDataParser parser, int optimum) {
         run_HC_2Opt(data, parser, optimum);
@@ -191,8 +191,6 @@ public class Simulation {
 
         sim(logger, data, optimum, populationBuilder, selection, crossover, mutation, localSearch, "NN_2OptM");
     }
-
-
 
 }
 
