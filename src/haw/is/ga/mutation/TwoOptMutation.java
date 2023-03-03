@@ -7,10 +7,12 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Implements a local search mutation that uses the 2-opt edge replacement.
+ */
 public class TwoOptMutation implements Mutation {
 
-    private int swaps;
-    private Random random = new Random();
+    private final Random random = new Random();
 
     @Override
     public String getType() {
@@ -31,10 +33,17 @@ public class TwoOptMutation implements Mutation {
         chromosome.calculatePathCost();
     }
 
-    private boolean isCrossing(List<Gene> genes, int i, int edge2) {
+    /**
+     * Checks whether two edges can be replaced by a better one.
+     * @param genes list of genes
+     * @param edge1 start of first edge
+     * @param edge2 start of second edge
+     * @return true if the edges should be replaced, false otherwise
+     */
+    private boolean isCrossing(List<Gene> genes, int edge1, int edge2) {
         /* edge1: A -> B, edge2: C -> D; */
-        Gene a = genes.get(i);
-        Gene b = genes.get(i+1);
+        Gene a = genes.get(edge1);
+        Gene b = genes.get(edge1+1);
         Gene c = genes.get(edge2);
         Gene d = genes.get(edge2+1);
 
@@ -46,6 +55,12 @@ public class TwoOptMutation implements Mutation {
         return ((distanceAB + distanceCD) > (distanceAC + distanceBD));
     }
 
+    /**
+     * Performs the swap for the edge replacement by reversing the genes between the edges.
+     * @param chromosome chromosome to optimize
+     * @param edgeStart1 start of first edge
+     * @param edgeStart2 start of second edge
+     */
     private void twoOptSwap(Chromosome chromosome, int edgeStart1, int edgeStart2){
         Collections.reverse(chromosome.getGenes().subList(edgeStart1+1, edgeStart2+1));
     }

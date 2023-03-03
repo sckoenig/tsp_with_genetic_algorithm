@@ -8,6 +8,9 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Implements the Order Crossover with two cutting points.
+ */
 public class TwoPointOrderCrossOver implements CrossOver {
 
     private final Random random;
@@ -35,8 +38,8 @@ public class TwoPointOrderCrossOver implements CrossOver {
             child[j] = genesParent2.get(j);
         }
 
-        /* Child gets remaining nodes from parent 1, starting at the end index, e.g. _ _ _ 7 2 3 1
-         *  to preserve the parent's order of nodes */
+        /* Child gets remaining gene from parent 1, starting at the end index, e.g. _ _ _ 7 2 3 1
+         * to preserve the parent's order of nodes */
         int indexChild = rGeneEnd == geneCount - 1 ? 0 : rGeneEnd + 1;
         int indexParent = rGeneEnd == geneCount - 1 ? 0 : rGeneEnd + 1;
         while (indexChild < rGeneStart || indexChild > rGeneEnd) {
@@ -44,7 +47,7 @@ public class TwoPointOrderCrossOver implements CrossOver {
             Gene nodeFirstParent = genesParent1.get(indexParent);
             if (!recombinationGene.contains(nodeFirstParent)) {
                 child[indexChild] = nodeFirstParent;
-                indexChild = (indexChild + 1) % geneCount; //if cityCound is reached, switch to 0
+                indexChild = (indexChild + 1) % geneCount; //if gene count is reached, switch to 0
             }
             indexParent = (indexParent + 1) % geneCount;
         }

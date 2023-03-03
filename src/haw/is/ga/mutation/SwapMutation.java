@@ -5,6 +5,9 @@ import haw.is.ga.tsprepresentation.Chromosome;
 import java.util.Collections;
 import java.util.Random;
 
+/**
+ * Implements a simple swap mutation that swaps two genes at random indices.
+ */
 public class SwapMutation implements Mutation {
 
     private final Random random;

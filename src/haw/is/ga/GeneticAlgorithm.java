@@ -1,6 +1,5 @@
 package haw.is.ga;
 
-import haw.is.data.DataLogger;
 import haw.is.data.Logger;
 import haw.is.ga.crossover.CrossOver;
 import haw.is.ga.mutation.Mutation;
@@ -13,7 +12,6 @@ import haw.is.data.TSPData;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 /**
  * Implements a generic algorithm with iteration number as stopping condition.
@@ -26,7 +24,6 @@ public class GeneticAlgorithm {
 
     /* parameters */
     private Population population;
-    private int currentIteration;
     private final int iterations;
     private final int populationSize;
     private final int elitistCount;
@@ -66,7 +63,6 @@ public class GeneticAlgorithm {
         logger.logChromosome(population.getNBest(1).get(0), "START", populationSize);
 
         for (int i = 0; i < iterations; i++) {
-            currentIteration = i;
             elites = population.getNBest(elitistCount);
 
             logger.logGeneration(i, population.getAverageCost(), elites.get(0).getCost(), populationSize);

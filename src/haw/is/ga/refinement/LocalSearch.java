@@ -5,6 +5,9 @@ import haw.is.ga.tsprepresentation.Chromosome;
 
 import java.util.List;
 
+/**
+ * Represents a local search operator.
+ */
 public interface LocalSearch extends Operator {
 
     /**
@@ -15,7 +18,7 @@ public interface LocalSearch extends Operator {
 
     /**
      * Optimizes the given chromosomes by local search.
-     * @param chromosome chromosome to optimize
+     * @param chromosomes chromosomes to optimize
      */
     void optimize(List<Chromosome> chromosomes);
 

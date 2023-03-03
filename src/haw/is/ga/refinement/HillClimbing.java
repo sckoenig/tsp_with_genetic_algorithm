@@ -1,12 +1,14 @@
 package haw.is.ga.refinement;
 
 import haw.is.ga.mutation.Mutation;
-import haw.is.ga.mutation.SwapMutation;
 import haw.is.ga.tsprepresentation.Chromosome;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implements a stochastic hill climbing local search.
+ */
 public class HillClimbing implements LocalSearch {
 
     private final Mutation mutation;
@@ -31,6 +33,10 @@ public class HillClimbing implements LocalSearch {
         }
     }
 
+    /**
+     * Performs hill climbing.
+     * @param chromosome chromosome to optimize by local search
+     */
     private void hillClimbing(Chromosome chromosome) {
 
         Chromosome startChromosome = chromosome;
@@ -46,6 +52,11 @@ public class HillClimbing implements LocalSearch {
         startChromosome.calculatePathCost();
     }
 
+    /**
+     * Gets a neighbor for the chromosome by using a {@link Mutation} instance.
+     * @param chromosome chromosome to optimize
+     * @return a neighbor of the chromosome
+     */
     private Chromosome getNeighbor(Chromosome chromosome) {
         Chromosome neighbor = new Chromosome(new ArrayList<>(chromosome.getGenes())); //don't change starting point in case neighbor is worse
         mutation.mutate(neighbor);

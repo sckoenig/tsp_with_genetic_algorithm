@@ -1,12 +1,12 @@
 package haw.is.data;
 
-import haw.is.ga.tsprepresentation.Chromosome;
-
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 
-
+/**
+ * A Logger for logging the stats of a simulation run.
+ */
 public class StatLogger {
 
     private static final StatLogger LOGGER = new StatLogger();
@@ -24,8 +24,12 @@ public class StatLogger {
         sumOfEvaluations++;
     }
 
+    /**
+     * Writes average result, average runtime, average evals and average evals per iteration to file.
+     * @param data the tsp data
+     * @param description file description
+     */
     public void logStats(String data, String description){
-
         double averageResult = sumOfCosts/(double)runs;
         double averageRunTime = rumOfTime/(double)runs;
         double averageEvals = sumOfEvaluations/(double)runs;
@@ -39,7 +43,11 @@ public class StatLogger {
         }
     }
 
-
+    /**
+     * Initializes this logger.
+     * @param runs number of runs for the average
+     * @param iterations number of iterations for average per iteration
+     */
     public void init(int runs, int iterations){
         this.iterations = iterations;
         this.runs = runs;

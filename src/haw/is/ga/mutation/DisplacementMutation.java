@@ -7,6 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Implements a displacement mutation, that removes a random range of genes and inserts it
+ * at a random index.
+ */
 public class DisplacementMutation implements Mutation {
 
     private final Random random;
@@ -14,7 +18,6 @@ public class DisplacementMutation implements Mutation {
     public DisplacementMutation() {
         this.random = new Random();
     }
-
 
     @Override
     public void mutate(Chromosome chromosome) {
